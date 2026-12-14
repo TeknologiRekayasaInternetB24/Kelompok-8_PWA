@@ -71,6 +71,11 @@
                         <span class="hidden sm:inline">Pesanan Saya</span>
                     </a>
 
+                    <a href="{{ route('two-factor.settings') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl {{ request()->routeIs('two-factor.*') ? 'bg-red-100 text-[#810505] border border-red-300' : 'bg-stone-100 text-stone-700 hover:bg-stone-200' }} transition-colors" title="Pengaturan Keamanan">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#810505]"></i>
+                        <span class="hidden sm:inline">Keamanan</span>
+                    </a>
+
                     @if (auth()->user()->isAdmin())
                         <a href="{{ url('/admin') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-stone-900 text-amber-400 hover:bg-black transition-colors" title="Buka Filament Admin Panel">
                             <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
@@ -114,6 +119,12 @@
             <div class="p-4 mb-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 shadow-xs">
                 <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
                 <div class="text-sm font-medium">{{ session('success') }}</div>
+            </div>
+        @endif
+
+        @if (session('warning'))
+            <div class="p-4 mb-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+                {{ session('warning') }}
             </div>
         @endif
 

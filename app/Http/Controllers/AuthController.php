@@ -78,7 +78,7 @@ class AuthController extends Controller
             'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:25'],
             'address' => ['required', 'string', 'max:500'],
-            'password' => ['required', 'confirmed', Password::min(6)],
+            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
         $user = User::create([
@@ -91,6 +91,7 @@ class AuthController extends Controller
         ]);
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return redirect()->route('home')->with('success', 'Akun berhasil didaftarkan! Selamat datang di Rumah Sarapan Pak Nardi, ' . $user->name . '.');
     }
