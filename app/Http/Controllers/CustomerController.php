@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\SpecialOrder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -30,12 +31,22 @@ class CustomerController extends Controller
             $selectedDay = $todayEnglish;
         }
 
-        $dailyMenus = DailyMenu::with('foodItem.category')
-            ->where('day_of_week', $selectedDay)
-            ->where('is_available', true)
-            ->get();
+        // Public catalog data only: short TTL keeps the homepage responsive
+        // without caching customer accounts, carts, orders, or live checkout quotas.
+        $dailyMenus = Cache::remember(
+            "home.daily-menus.{$selectedDay}",
+            now()->addSeconds(config('menu-cache.daily_menu_ttl_seconds', 180)),
+            fn () => DailyMenu::with('foodItem.category')
+                ->where('day_of_week', $selectedDay)
+                ->where('is_available', true)
+                ->get(),
+        );
 
-        $categories = Category::withCount(['foodItems'])->get();
+        $categories = Cache::remember(
+            'home.categories',
+            now()->addSeconds(config('menu-cache.categories_ttl_seconds', 600)),
+            fn () => Category::withCount(['foodItems'])->get(),
+        );
 
         return view('customer.home', compact(
             'dailyMenus',
@@ -129,8 +140,9 @@ class CustomerController extends Controller
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:50'],
         ]);
 
-        $order = DB::transaction(function () use ($validated): Order {
-            $deliveryDay = strtolower(date('l', strtotime($validated['delivery_date'])));
+        $deliveryDay = strtolower(date('l', strtotime($validated['delivery_date'])));
+
+        $order = DB::transaction(function () use ($validated, $deliveryDay): Order {
 
             /** @var array<int, array{food: FoodItem, quantity: int}> $lines */
             $lines = [];
@@ -231,6 +243,10 @@ class CustomerController extends Controller
 
             return $order;
         });
+
+        // ordered_count is updated with a query-builder increment, so explicitly
+        // evict this day's catalog cache after the transaction commits.
+        Cache::forget("home.daily-menus.{$deliveryDay}");
 
         return redirect()->route('tracking', ['number' => $order->order_number])
             ->with('success', 'Pesanan Anda berhasil dibuat! Nomor pesanan Anda adalah '.$order->order_number);
