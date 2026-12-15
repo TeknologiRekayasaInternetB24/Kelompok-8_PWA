@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 set -e
 
-PORT="${PORT:-10000}"
+PORT="${PORT:-7860}"
 
-# Bind Apache dynamically to Render's $PORT
-sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+# Bind Apache dynamically to $PORT (7860 on Hugging Face Spaces, 10000 on Render)
+if [ "${PORT}" != "7860" ]; then
+    sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf || true
+    sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf || true
+fi
 
-# Ensure storage symlink and permissions
+# Ensure storage symlink exists
 php artisan storage:link || true
-chown -R www-data:www-data storage bootstrap/cache
 
 # Clear old caches before warming up with runtime env vars
 php artisan config:clear
