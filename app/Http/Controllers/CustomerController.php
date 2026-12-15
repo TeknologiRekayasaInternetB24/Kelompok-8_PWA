@@ -25,10 +25,12 @@ class CustomerController extends Controller
     public function index(Request $request): View
     {
         $todayEnglish = strtolower(now()->format('l'));
-        $selectedDay = $request->query('day', $todayEnglish);
+        $allowedDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+        $defaultDay = in_array($todayEnglish, $allowedDays) ? $todayEnglish : 'monday';
+        $selectedDay = $request->query('day', $defaultDay);
 
-        if (! in_array($selectedDay, ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'])) {
-            $selectedDay = $todayEnglish;
+        if (! in_array($selectedDay, $allowedDays)) {
+            $selectedDay = $defaultDay;
         }
 
         // Public catalog data only: short TTL keeps the homepage responsive

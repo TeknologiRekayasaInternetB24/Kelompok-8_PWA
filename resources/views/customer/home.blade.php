@@ -16,7 +16,7 @@
                     Sarapan Enak, Hangat &amp; Tanpa Ribet
                 </h1>
                 <p class="text-red-100/90 text-sm md:text-base leading-relaxed mb-6 max-w-xl">
-                    Pilih menu sarapan &amp; hidangan harian favoritmu dari Senin hingga Minggu. Dimasak langsung setiap pagi dengan bahan pilihan berkualitas, bersih, dan higienis.
+                    Pilih menu sarapan &amp; hidangan harian favoritmu dari Senin hingga Jumat. Dimasak langsung setiap pagi dengan bahan pilihan berkualitas, bersih, dan higienis.
                 </p>
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="#menu-harian" class="px-6 py-3 bg-white text-[#810505] font-bold rounded-2xl shadow-md hover:bg-amber-50 transition-colors text-sm flex items-center gap-2">
@@ -42,7 +42,7 @@
         <div class="absolute -right-12 -bottom-12 w-96 h-96 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
     </div>
 
-    <!-- Day Navigation Bar (Senin - Minggu) -->
+    <!-- Day Navigation Bar (Senin - Jumat) -->
     <div id="menu-harian" class="space-y-4 pt-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -61,8 +61,6 @@
                 'wednesday' => 'Rabu',
                 'thursday' => 'Kamis',
                 'friday' => 'Jumat',
-                'saturday' => 'Sabtu',
-                'sunday' => 'Minggu',
             ];
         @endphp
 

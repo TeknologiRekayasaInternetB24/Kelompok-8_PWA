@@ -27,7 +27,7 @@
     <!-- Top Notification / Info Bar -->
     <div class="bg-[#810505] text-white text-[11px] sm:text-xs py-2 px-3 sm:px-4 text-center font-medium shadow-inner flex items-center justify-center gap-2">
         <span class="inline-block px-2 py-0.5 bg-[#5B0303] text-amber-300 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide uppercase shrink-0">Info</span>
-        <span class="leading-snug">Pemesanan menu sarapan &amp; hidangan harian buka setiap hari! Melayani juga pesanan khusus porsi besar &amp; katering acara.</span>
+        <span class="leading-snug">Pemesanan menu sarapan &amp; hidangan harian buka Senin - Jumat (08:00 - 15:00)! Melayani juga pesanan khusus porsi besar &amp; katering acara.</span>
     </div>
 
     <!-- Main Navigation Header -->
@@ -190,7 +190,7 @@
                     Sidoarjo, Jl. Raya Juanda No. 26, Sidoarjo<br>
                     WhatsApp: <a href="https://wa.me/6281332287003" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-semibold">0813-3228-7003</a>
                 </p>
-                <span class="inline-block px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs rounded-full font-medium">Buka Setiap Hari 06:00 - 20:00</span>
+                <span class="inline-block px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs rounded-full font-medium">Buka Senin - Jumat 08:00 - 15:00</span>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-red-950 text-center text-xs text-stone-400">
