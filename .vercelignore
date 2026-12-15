@@ -1,0 +1,9 @@
+/vendor
+/node_modules
+.env
+.env.*
+!.env.example
+database/*.sqlite
+*.docx
+*.pdf
+apply_security_cache_patch.py
