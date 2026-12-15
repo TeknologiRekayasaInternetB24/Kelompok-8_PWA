@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\DailyMenu;
 use App\Models\FoodItem;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -17,6 +18,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         // The homepage catalog depends on categories, food items, and daily menus.
         $flushHomeMenuCache = static function (): void {
             foreach ([
