@@ -55,6 +55,7 @@
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
             "@php artisan filament:upgrade",
+            "@php artisan filament:assets",
             "@php -r \"if (getenv('VERCEL') && getenv('DB_URL')) { passthru('php artisan migrate --force'); if (getenv('SEED_DATABASE') === 'true') { passthru('php artisan db:seed --force'); } }\""
         ],
         "post-update-cmd": [

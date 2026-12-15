@@ -25,27 +25,29 @@
 <body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col antialiased">
 
     <!-- Top Notification / Info Bar -->
-    <div class="bg-[#810505] text-white text-xs py-2 px-4 text-center font-medium shadow-inner flex items-center justify-center gap-2">
-        <span class="inline-block px-2 py-0.5 bg-[#5B0303] text-amber-300 rounded-full text-[11px] font-bold tracking-wide uppercase">Info</span>
-        <span>Pemesanan menu sarapan &amp; hidangan harian buka setiap hari! Melayani juga pesanan khusus porsi besar &amp; katering acara.</span>
+    <div class="bg-[#810505] text-white text-[11px] sm:text-xs py-2 px-3 sm:px-4 text-center font-medium shadow-inner flex items-center justify-center gap-2">
+        <span class="inline-block px-2 py-0.5 bg-[#5B0303] text-amber-300 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide uppercase shrink-0">Info</span>
+        <span class="leading-snug">Pemesanan menu sarapan &amp; hidangan harian buka setiap hari! Melayani juga pesanan khusus porsi besar &amp; katering acara.</span>
     </div>
 
     <!-- Main Navigation Header -->
     <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-stone-200 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
             <!-- Brand Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-12 h-12 rounded-2xl bg-[#810505] p-1 flex items-center justify-center shadow-md shadow-red-900/20 group-hover:scale-105 transition-transform shrink-0">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#810505] p-1 flex items-center justify-center shadow-md shadow-red-900/20 group-hover:scale-105 transition-transform shrink-0">
                     <img src="{{ asset('images/mascot.png') }}" alt="Logo Rumah Sarapan Pak Nardi" class="w-full h-full object-contain">
                 </div>
-                <div>
-                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 block leading-tight">Rumah Sarapan <span class="text-[#810505]">Pak Nardi</span></span>
-                    <span class="text-[10px] sm:text-[11px] font-medium text-stone-500 block uppercase tracking-wider">Sarapan &amp; Menu Harian</span>
+                <div class="min-w-0">
+                    <span class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight text-stone-900 block leading-tight truncate">
+                        <span class="hidden sm:inline">Rumah Sarapan </span><span class="text-[#810505]">Pak Nardi</span>
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] font-medium text-stone-500 hidden sm:block uppercase tracking-wider truncate">Sarapan &amp; Menu Harian</span>
                 </div>
             </a>
 
-            <!-- Nav Links -->
-            <nav class="hidden md:flex items-center gap-1 font-medium text-sm text-stone-600">
+            <!-- Nav Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 font-medium text-sm text-stone-600 shrink-0">
                 <a href="{{ route('home') }}" class="px-4 py-2 rounded-xl transition-colors {{ request()->routeIs('home') ? 'bg-red-50 text-[#810505] font-semibold' : 'hover:bg-stone-100 hover:text-stone-900' }}">
                     Menu Harian
                 </a>
@@ -63,29 +65,29 @@
             </nav>
 
             <!-- Right Actions (Auth & Cart) -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 @auth
                     <!-- User is Logged In -->
-                    <a href="{{ route('my-orders') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl {{ request()->routeIs('my-orders') ? 'bg-red-100 text-[#810505] border border-red-300' : 'bg-stone-100 text-stone-700 hover:bg-stone-200' }} transition-colors" title="Riwayat Pesanan Saya">
+                    <a href="{{ route('my-orders') }}" class="inline-flex items-center gap-1.5 text-xs font-bold p-2 sm:px-3 sm:py-2 rounded-xl {{ request()->routeIs('my-orders') ? 'bg-red-100 text-[#810505] border border-red-300' : 'bg-stone-100 text-stone-700 hover:bg-stone-200' }} transition-colors" title="Riwayat Pesanan Saya">
                         <i data-lucide="receipt" class="w-4 h-4 text-[#810505]"></i>
                         <span class="hidden sm:inline">Pesanan Saya</span>
                     </a>
 
-                    <a href="{{ route('two-factor.settings') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl {{ request()->routeIs('two-factor.*') ? 'bg-red-100 text-[#810505] border border-red-300' : 'bg-stone-100 text-stone-700 hover:bg-stone-200' }} transition-colors" title="Pengaturan Keamanan">
+                    <a href="{{ route('two-factor.settings') }}" class="inline-flex items-center gap-1.5 text-xs font-bold p-2 sm:px-3 sm:py-2 rounded-xl {{ request()->routeIs('two-factor.*') ? 'bg-red-100 text-[#810505] border border-red-300' : 'bg-stone-100 text-stone-700 hover:bg-stone-200' }} transition-colors" title="Pengaturan Keamanan">
                         <i data-lucide="shield-check" class="w-4 h-4 text-[#810505]"></i>
                         <span class="hidden sm:inline">Keamanan</span>
                     </a>
 
                     @if (auth()->user()->isAdmin())
-                        <a href="{{ url('/admin') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-stone-900 text-amber-400 hover:bg-black transition-colors" title="Buka Filament Admin Panel">
+                        <a href="{{ url('/admin') }}" class="inline-flex items-center gap-1.5 text-xs font-bold p-2 sm:px-3 sm:py-2 rounded-xl bg-stone-900 text-amber-400 hover:bg-black transition-colors" title="Buka Filament Admin Panel">
                             <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
                             <span class="hidden sm:inline">Admin Panel</span>
                         </a>
                     @endif
 
                     <!-- User Name & Logout Form -->
-                    <div class="flex items-center gap-2 pl-1 border-l border-stone-200">
-                        <span class="text-xs font-extrabold text-stone-800 hidden md:inline max-w-28 truncate">{{ auth()->user()->name }}</span>
+                    <div class="flex items-center gap-1.5 pl-1 border-l border-stone-200">
+                        <span class="text-xs font-extrabold text-stone-800 hidden lg:inline max-w-28 truncate">{{ auth()->user()->name }}</span>
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
                             <button type="submit" class="p-2 text-stone-400 hover:text-rose-600 rounded-xl hover:bg-stone-100 transition-colors cursor-pointer" title="Keluar / Logout">
@@ -95,22 +97,35 @@
                     </div>
                 @else
                     <!-- Guest Links -->
-                    <a href="{{ route('login') }}" class="text-xs font-bold text-stone-700 hover:text-[#810505] px-3 py-2 rounded-xl hover:bg-stone-100 transition-colors">
+                    <a href="{{ route('login') }}" class="text-xs font-bold text-stone-700 hover:text-[#810505] px-2.5 sm:px-3 py-2 rounded-xl hover:bg-stone-100 transition-colors">
                         Masuk
                     </a>
-                    <a href="{{ route('register') }}" class="text-xs font-bold px-3 py-2 rounded-xl bg-stone-900 text-white hover:bg-black transition-colors shadow-xs">
+                    <a href="{{ route('register') }}" class="text-xs font-bold px-2.5 sm:px-3 py-2 rounded-xl bg-stone-900 text-white hover:bg-black transition-colors shadow-xs">
                         Daftar
                     </a>
                 @endauth
 
                 <!-- Cart Button -->
-                <button type="button" onclick="openCartDrawer()" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-[#810505] hover:bg-[#6A0404] text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-900/20 transition-all cursor-pointer">
+                <button type="button" onclick="openCartDrawer()" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl bg-[#810505] hover:bg-[#6A0404] text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-900/20 transition-all cursor-pointer">
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Keranjang</span>
-                    <span id="cart-badge" class="ml-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold bg-amber-400 text-[#5B0303] rounded-full">0</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold bg-amber-400 text-[#5B0303] rounded-full">0</span>
                 </button>
             </div>
         </div>
+
+        <!-- Mobile Quick Navigation Bar -->
+        <nav class="md:hidden border-t border-stone-100 bg-stone-50/90 px-3 py-2 flex items-center justify-between gap-1.5 text-xs font-semibold overflow-x-auto">
+            <a href="{{ route('home') }}" class="flex-1 text-center px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'bg-[#810505] text-white shadow-xs' : 'bg-white text-stone-700 border border-stone-200' }}">
+                Menu Harian
+            </a>
+            <a href="{{ route('special-order.form') }}" class="flex-1 text-center px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('special-order.form') ? 'bg-[#810505] text-white shadow-xs' : 'bg-red-50 text-[#810505] border border-red-200' }}">
+                Pesanan Khusus
+            </a>
+            <a href="{{ route('tracking') }}" class="flex-1 text-center px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('tracking') ? 'bg-[#810505] text-white shadow-xs' : 'bg-white text-stone-700 border border-stone-200' }}">
+                Lacak Pesanan
+            </a>
+        </nav>
     </header>
 
     <!-- Session Alerts -->
@@ -170,10 +185,10 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Kontak & Lokasi</h4>
-                <p class="text-stone-300/80 text-sm leading-relaxed mb-2">
-                    Jl. Kuliner No. 10, Jakarta Pusat<br>
-                    WhatsApp: 0812-3456-7890
+                <h4 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Kontak &amp; Lokasi</h4>
+                <p class="text-stone-300/80 text-sm leading-relaxed mb-3">
+                    Sidoarjo, Jl. Raya Juanda No. 26, Sidoarjo<br>
+                    WhatsApp: <a href="https://wa.me/6281332287003" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-semibold">0813-3228-7003</a>
                 </p>
                 <span class="inline-block px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs rounded-full font-medium">Buka Setiap Hari 06:00 - 20:00</span>
             </div>
@@ -186,103 +201,107 @@
     <!-- Cart Modal / Sliding Drawer -->
     <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
         <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs transition-opacity" onclick="closeCartDrawer()"></div>
-        <div class="fixed inset-y-0 right-0 pl-10 max-w-full flex">
-            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col">
-                <div class="p-6 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+        <div class="fixed inset-y-0 right-0 pl-0 sm:pl-10 max-w-full flex">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full max-h-dvh">
+                <!-- Fixed Drawer Header -->
+                <div class="px-5 py-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2">
                         <i data-lucide="shopping-bag" class="w-5 h-5 text-[#810505]"></i>
-                        <h3 class="text-lg font-bold text-stone-900">Keranjang Pesanan</h3>
+                        <h3 class="text-base sm:text-lg font-bold text-stone-900">Keranjang Pesanan</h3>
                     </div>
-                    <button type="button" onclick="closeCartDrawer()" class="p-2 text-stone-400 hover:text-stone-600 rounded-xl hover:bg-stone-200">
+                    <button type="button" onclick="closeCartDrawer()" class="p-2 text-stone-500 hover:text-stone-700 rounded-xl hover:bg-stone-200 cursor-pointer" aria-label="Tutup Keranjang">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
 
-                <!-- Cart Items List -->
-                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                    <p id="empty-cart-msg" class="text-center text-stone-500 text-sm py-12">Keranjang Anda masih kosong. Silakan pilih menu harian yang tersedia!</p>
-                </div>
-
-                <!-- Checkout Form -->
-                <form id="checkout-form" action="{{ route('order.store') }}" method="POST" class="p-6 bg-stone-50 border-t border-stone-200 space-y-4 hidden">
-                    @csrf
-                    <!-- Dynamic Hidden Inputs for Cart Items will be inserted here -->
-                    <div id="cart-hidden-inputs"></div>
-
-                    <!-- Delivery Summary -->
-                    <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-2 text-xs">
-                        <div class="flex justify-between text-stone-600">
-                            <span>Subtotal Makanan:</span>
-                            <span id="cart-subtotal" class="font-semibold text-stone-900">Rp 0</span>
-                        </div>
-                        <div class="flex justify-between text-stone-600">
-                            <span>Ongkos Kirim (Flat):</span>
-                            <span class="font-semibold text-stone-900">Rp 10.000</span>
-                        </div>
-                        <div class="border-t border-stone-100 pt-2 flex justify-between text-sm font-bold text-stone-900">
-                            <span>Total Pembayaran:</span>
-                            <span id="cart-total" class="text-[#810505] font-extrabold">Rp 0</span>
-                        </div>
+                <!-- Unified Scrollable Body (Items + Checkout Form) -->
+                <div class="flex-1 overflow-y-auto overscroll-contain">
+                    <!-- Cart Items List -->
+                    <div id="cart-items-container" class="p-4 sm:p-5 space-y-3">
+                        <p id="empty-cart-msg" class="text-center text-stone-500 text-sm py-12">Keranjang Anda masih kosong. Silakan pilih menu harian yang tersedia!</p>
                     </div>
 
-                    <div class="space-y-3 text-xs">
-                        @auth
-                            <input type="hidden" name="customer_email" value="{{ auth()->user()->email }}">
-                            <div class="p-2.5 bg-red-50 border border-red-200 rounded-lg text-[#810505] text-[11px] flex items-center justify-between">
-                                <span>Pesan sebagai: <strong>{{ auth()->user()->name }}</strong></span>
-                                <span class="text-[#810505] font-semibold">Tersimpan</span>
+                    <!-- Checkout Form -->
+                    <form id="checkout-form" action="{{ route('order.store') }}" method="POST" class="p-4 sm:p-5 pb-10 bg-stone-50 border-t border-stone-200 space-y-4 hidden">
+                        @csrf
+                        <!-- Dynamic Hidden Inputs for Cart Items will be inserted here -->
+                        <div id="cart-hidden-inputs"></div>
+
+                        <!-- Delivery Summary -->
+                        <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-2 text-xs">
+                            <div class="flex justify-between text-stone-600">
+                                <span>Subtotal Makanan:</span>
+                                <span id="cart-subtotal" class="font-semibold text-stone-900">Rp 0</span>
                             </div>
-                        @else
-                            <div class="p-2.5 bg-stone-100 rounded-lg text-stone-600 text-[11px] flex items-center justify-between">
-                                <span>Sudah punya akun?</span>
-                                <a href="{{ route('login') }}" class="font-bold text-[#810505] hover:underline">Masuk</a>
+                            <div class="flex justify-between text-stone-600">
+                                <span>Ongkos Kirim (Flat):</span>
+                                <span class="font-semibold text-stone-900">Rp 10.000</span>
                             </div>
-                        @endauth
-                        <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Nama Lengkap *</label>
-                            <input type="text" name="customer_name" value="{{ auth()->check() ? auth()->user()->name : '' }}" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                            <div class="border-t border-stone-100 pt-2 flex justify-between text-sm font-bold text-stone-900">
+                                <span>Total Pembayaran:</span>
+                                <span id="cart-total" class="text-[#810505] font-extrabold">Rp 0</span>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Nomor WhatsApp / HP *</label>
-                            <input type="tel" name="customer_phone" value="{{ auth()->check() ? auth()->user()->phone : '' }}" required placeholder="Contoh: 08123456789" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Alamat Pengantaran Lengkap *</label>
-                            <textarea name="delivery_address" rows="2" required placeholder="Jl. Anggrek No. 12, RT 01/RW 02..." class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">{{ auth()->check() ? auth()->user()->address : '' }}</textarea>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
+
+                        <div class="space-y-3 text-xs">
+                            @auth
+                                <input type="hidden" name="customer_email" value="{{ auth()->user()->email }}">
+                                <div class="p-2.5 bg-red-50 border border-red-200 rounded-lg text-[#810505] text-[11px] flex items-center justify-between">
+                                    <span>Pesan sebagai: <strong>{{ auth()->user()->name }}</strong></span>
+                                    <span class="text-[#810505] font-semibold">Tersimpan</span>
+                                </div>
+                            @else
+                                <div class="p-2.5 bg-stone-100 rounded-lg text-stone-600 text-[11px] flex items-center justify-between">
+                                    <span>Sudah punya akun?</span>
+                                    <a href="{{ route('login') }}" class="font-bold text-[#810505] hover:underline">Masuk</a>
+                                </div>
+                            @endauth
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Tanggal Antar *</label>
-                                <input type="date" name="delivery_date" value="{{ old('delivery_date', date('Y-m-d')) }}" min="{{ date('Y-m-d') }}" required class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                                <label class="block font-semibold text-stone-700 mb-1">Nama Lengkap *</label>
+                                <input type="text" name="customer_name" value="{{ auth()->check() ? auth()->user()->name : '' }}" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Slot Jam *</label>
-                                <select name="delivery_time_slot" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
-                                    @foreach (\App\Models\Order::DELIVERY_TIME_SLOTS as $slot)
-                                        <option value="{{ $slot }}" @selected(old('delivery_time_slot', 'Siang (11:30 - 13:00)') === $slot)>{{ $slot }}</option>
-                                    @endforeach
+                                <label class="block font-semibold text-stone-700 mb-1">Nomor WhatsApp / HP *</label>
+                                <input type="tel" name="customer_phone" value="{{ auth()->check() ? auth()->user()->phone : '' }}" required placeholder="Contoh: 081332287003" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-stone-700 mb-1">Alamat Pengantaran Lengkap *</label>
+                                <textarea name="delivery_address" rows="2" required placeholder="Jl. Raya Juanda No. 26, Sidoarjo..." class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">{{ auth()->check() ? auth()->user()->address : '' }}</textarea>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-stone-700 mb-1">Tanggal Antar *</label>
+                                    <input type="date" name="delivery_date" value="{{ old('delivery_date', date('Y-m-d')) }}" min="{{ date('Y-m-d') }}" required class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-stone-700 mb-1">Slot Jam *</label>
+                                    <select name="delivery_time_slot" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                                        @foreach (\App\Models\Order::DELIVERY_TIME_SLOTS as $slot)
+                                            <option value="{{ $slot }}" @selected(old('delivery_time_slot', 'Siang (11:30 - 13:00)') === $slot)>{{ $slot }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-stone-700 mb-1">Metode Pembayaran *</label>
+                                <select name="payment_method" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                                    <option value="cod">Bayar di Tempat (COD)</option>
+                                    <option value="qris">QRIS (Scan Barcode)</option>
+                                    <option value="transfer_bank">Transfer Bank (BCA / Mandiri)</option>
                                 </select>
                             </div>
+                            <div>
+                                <label class="block font-semibold text-stone-700 mb-1">Catatan Tambahan (Opsional)</label>
+                                <input type="text" name="customer_notes" placeholder="Misal: Sambal dipisah, tanpa sendok..." class="w-full px-3 py-2.5 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-[#810505] focus:outline-none">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Metode Pembayaran *</label>
-                            <select name="payment_method" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
-                                <option value="cod">Bayar di Tempat (COD)</option>
-                                <option value="qris">QRIS (Scan Barcode)</option>
-                                <option value="transfer_bank">Transfer Bank (BCA / Mandiri)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Catatan Tambahan (Opsional)</label>
-                            <input type="text" name="customer_notes" placeholder="Misal: Sambal dipisah, tanpa sendok..." class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:ring-2 focus:ring-[#810505] focus:outline-none">
-                        </div>
-                    </div>
 
-                    <button type="submit" class="w-full py-3 bg-[#810505] hover:bg-[#6A0404] text-white font-bold rounded-xl shadow-md shadow-red-900/30 transition-all cursor-pointer flex items-center justify-center gap-2">
-                        <i data-lucide="check" class="w-4 h-4"></i>
-                        <span>Konfirmasi & Buat Pesanan</span>
-                    </button>
-                </form>
+                        <button type="submit" class="w-full py-3.5 bg-[#810505] hover:bg-[#6A0404] text-white font-bold rounded-xl shadow-md shadow-red-900/30 transition-all cursor-pointer flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            <span>Konfirmasi &amp; Buat Pesanan</span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
