@@ -52,7 +52,7 @@
             </button>
         </form>
 
-        <!-- Quick Demo Account Helper -->
+        <!-- Quick Demo Account Helper 
         <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-xs space-y-2">
             <span class="font-bold text-stone-700 block text-[11px] uppercase tracking-wider">Akun Demo Pengujian:</span>
             <div class="grid grid-cols-2 gap-2 text-[11px]">
@@ -66,7 +66,7 @@
                 </button>
             </div>
             <span class="text-[10px] text-stone-400 block text-center">Password untuk semua akun demo: <strong>password</strong></span>
-        </div>
+        </div>-->
 
         <!-- Footer Link -->
         <div class="text-center text-xs text-stone-500 pt-2 border-t border-stone-100">
@@ -78,10 +78,10 @@
     </div>
 </div>
 
-<script>
+<!--<script>
     function fillLogin(email, password) {
         document.getElementById('login-email').value = email;
         document.getElementById('login-password').value = password;
     }
-</script>
+</script>-->
 @endsection
